@@ -96,6 +96,8 @@ http-request ^https?:\/\/pro\.m\.jd\.com\/jdpure\/ script-path=https://raw.githu
 
 http-request ^https?:\/\/(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*|cornerCarousel|getBubbleInfo|searchBoxWord|cfc_traces|obtainBffGrowingInfo)(?:&|$) script-path=https://raw.githubusercontent.com/okmaid11/loon-plugins/main/JD/JDPure.v23.js, requires-body=false, timeout=8, tag=京东弹窗与角标本地秒空
 
+http-response ^https?:\/\/(?:api\.m\.jd\.com|beta-api\.m\.jd\.com)\/client\.action\?(?:.*&)?functionId=(?:start|welcomeHome)(?:&|$) script-path=https://raw.githubusercontent.com/okmaid11/loon-plugins/main/JD/JDPure.v23.js, requires-body=true, timeout=10, tag=京东开屏净化
+
 [Host]
 *.jddebug.com = 0.0.0.0
 
