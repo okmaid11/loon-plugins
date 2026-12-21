@@ -553,7 +553,10 @@ function jdpure() {
     const clean = (floors) => {
       if (!Array.isArray(floors)) return floors;
       const out = [];
+      let _idx = 0;
       for (const f of floors) {
+        // personal fork: never touch the first floor (user header card with avatar/nickname/PLUS) — cleaning it made JD show 登录/注册
+        if (_idx++ === 0) { out.push(f); continue; }
         if (!f || typeof f !== "object") continue;
         if (DROP.has(String(f.mId || "")) || DROP.has(String(f.refId || ""))) { ch = true; continue; }
         if (hideWallet && isWalletFloor(f)) { ch = true; continue; }
