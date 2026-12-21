@@ -39,8 +39,8 @@ function jdpure() {
   const ua = (() => { const h = ($request && $request.headers) || {}; for (const k of Object.keys(h)) if (k.toLowerCase() === "user-agent") return String(h[k]); return ""; })();
 
   // 1. 开关：Surge 参数 → 京东「设置 → 去广告设置」里保存的值（优先）
-  const args = { top_keep_tejia: 1, top_keep_new: 0, keep_wallet: 1, ms_keep_ziti: 0, ms_keep_butie: 0 };
-  const ARG_MAP = { "顶栏保留特价": "top_keep_tejia", "顶栏保留新品": "top_keep_new", top_keep_tejia: "top_keep_tejia", top_keep_new: "top_keep_new", "我的保留钱包": "keep_wallet", keep_wallet: "keep_wallet" };
+  const args = { top_keep_tejia: 1, top_keep_new: 0, keep_wallet: 1, ms_keep_ziti: 0, ms_keep_butie: 0, mine_keep_attention: 1, mine_keep_behavior: 1, mine_keep_tools: 1, mine_keep_news: 1, mine_keep_plus: 0, mine_keep_recommend: 0, mine_keep_finance: 0, mine_keep_game: 0, mine_keep_bigsale: 0 };
+  const ARG_MAP = { "顶栏保留特价": "top_keep_tejia", "顶栏保留新品": "top_keep_new", top_keep_tejia: "top_keep_tejia", top_keep_new: "top_keep_new", "我的保留钱包": "keep_wallet", keep_wallet: "keep_wallet", mine_keep_attention: "mine_keep_attention", mine_keep_behavior: "mine_keep_behavior", mine_keep_tools: "mine_keep_tools", mine_keep_news: "mine_keep_news", mine_keep_plus: "mine_keep_plus", mine_keep_recommend: "mine_keep_recommend", mine_keep_finance: "mine_keep_finance", mine_keep_game: "mine_keep_game", mine_keep_bigsale: "mine_keep_bigsale" };
   const IS_LOON = typeof $loon !== "undefined";
   const IS_QX = !IS_LOON && (typeof $task !== "undefined" || (typeof $prefs !== "undefined" && typeof $persistentStore === "undefined"));
   const store = typeof $persistentStore !== "undefined" ? {
@@ -526,7 +526,16 @@ function jdpure() {
 
   // 我的页
   function personinfo(obj) {
-    const DROP = new Set(["bigSaleFloor", "conciseBigSaleFloor", "conciseBigSaleTNFloor", "conciseBigSaleFloorTNLarge", "newBigSaleFloor", "newBigSaleFloorTN", "plusFloor", "recommendfloor", "recommendFloor", "recommendFloorTN", "joyFloor", "gameFloor", "loanFloor", "financeFloor", "actionTNFloor"]); // personal fork: keep behavior/attention/tool/news floors so 我的 page personal info stays
+    const DROP = new Set(["actionTNFloor"]);
+    if (!args.mine_keep_bigsale) ["bigSaleFloor","conciseBigSaleFloor","conciseBigSaleTNFloor","conciseBigSaleFloorTNLarge","newBigSaleFloor","newBigSaleFloorTN"].forEach(x=>DROP.add(x));
+    if (!args.mine_keep_plus) DROP.add("plusFloor");
+    if (!args.mine_keep_recommend) ["recommendfloor","recommendFloor","recommendFloorTN"].forEach(x=>DROP.add(x));
+    if (!args.mine_keep_game) ["joyFloor","gameFloor"].forEach(x=>DROP.add(x));
+    if (!args.mine_keep_finance) ["loanFloor","financeFloor"].forEach(x=>DROP.add(x));
+    if (!args.mine_keep_attention) ["newAttentionCard","newStyleAttentionCard","wmAttentionTN","elder_attention","buyOften"].forEach(x=>DROP.add(x));
+    if (!args.mine_keep_behavior) ["behaviorFloor","behaviorFloor_v26","jdmine_behavior_move"].forEach(x=>DROP.add(x));
+    if (!args.mine_keep_tools) DROP.add("iconToolFloor");
+    if (!args.mine_keep_news) ["newsFloor","noticeFloor"].forEach(x=>DROP.add(x));
     const WALLET_FLOORS = new Set(["simpleCardFloorTN", "simpleCardFloor_v26", "threeInOneFloor", "threeInOneFloor_v26", "jdmine_threeInOneFloor_v26", "newWalletIdFloor", "walletFloor", "walletFloor_v26"]);
     const WALLET_TPL_RE = /(?:threeInOneFloor|simpleCardFloor|walletFloor)/i;
     const hideWallet = !args.keep_wallet;
@@ -776,6 +785,15 @@ function jdpure() {
       { k: "top_keep_tejia", n: "首页顶栏保留「特价」", d: "关掉就没有特价页" },
       { k: "top_keep_new", n: "首页顶栏保留「新品」" },
       { k: "keep_wallet", n: "「我的」页保留钱包", d: "白条、金条、银行卡、钱包那一栏，京东和京东外卖都算" },
+      { k: "mine_keep_attention", n: "「我的」保留关注/收藏卡片" },
+      { k: "mine_keep_behavior", n: "「我的」保留行为/足迹楼层" },
+      { k: "mine_keep_tools", n: "「我的」保留工具图标楼层" },
+      { k: "mine_keep_news", n: "「我的」保留消息/通知楼层" },
+      { k: "mine_keep_plus", n: "「我的」保留 PLUS 楼层" },
+      { k: "mine_keep_recommend", n: "「我的」保留推荐楼层" },
+      { k: "mine_keep_finance", n: "「我的」保留金融/借贷楼层" },
+      { k: "mine_keep_game", n: "「我的」保留游戏/娱乐楼层" },
+      { k: "mine_keep_bigsale", n: "「我的」保留大促楼层" },
       { k: "ms_keep_ziti", n: "秒送 · 保留顶部两排按钮", d: "自营秒送、外卖、超市秒送、咖啡奶茶、买药秒送，京东旅行、自提、领券中心…那两排；只管京东 App" },
       { k: "ms_keep_butie", n: "秒送 · 保留超级补贴", d: "秒送页的「超级补贴」商品楼层；只管京东 App（京东外卖 App 本来就留着）" }
     ];
