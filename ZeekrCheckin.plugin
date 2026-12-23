@@ -1,5 +1,5 @@
 #!name = 极氪签到（个人版）
-#!desc = 极氪 App 每日自动签到：签到 / 阅读文章 / 每周点赞 / 领取碎片·能量球·极值。个人版默认不上报步数，抓 Token 的通知不显示完整 Token。脚本源自 m20104600/zeekr-checkin，仅自用。
+#!desc = 极氪 App 每日自动签到：签到 / 阅读文章 / 每周点赞 / 领取碎片·能量球·极值。个人版默认不上报步数，抓 Token 的通知不显示完整 Token。脚本源自 m20104600/zeekr-checkin，已固定副本到 okmaid11/loon-plugins（zeekr.js），不随上游自动更新，仅自用。
 #!author = m20104600（个人版调整：okmaid11）
 #!homepage = https://github.com/m20104600/zeekr-checkin
 #!system = iOS,iPadOS,macOS
@@ -17,18 +17,18 @@ ZEEKR_CAPTURE = switch,true,type=boolean,tag=抓取 Token,desc=开=打开极氪 
 
 [Script]
 # 自动抓 Token（通知只显示账号和有效期，不显示完整 Token）
-request if ${url} ~= /^https:\/\/api-gw-toc\.zeekrlife\.com\//i then script("https://raw.githubusercontent.com/m20104600/zeekr-checkin/main/dist/zeekr.js", "CAPSHOW=0") with enable=${ZEEKR_CAPTURE}, tag="极氪抓Token", timeout=20
+request if ${url} ~= /^https:\/\/api-gw-toc\.zeekrlife\.com\//i then script("https://raw.githubusercontent.com/okmaid11/loon-plugins/main/zeekr.js", "CAPSHOW=0") with enable=${ZEEKR_CAPTURE}, tag="极氪抓Token", timeout=20
 
 # 三场定时全流程（STEPS=off：不上报步数）+ 10 分钟后只领取补领
-cron "1 0 * * *" then script("https://raw.githubusercontent.com/m20104600/zeekr-checkin/main/dist/zeekr.js", "MODE=all&STEPS=off&TAG=凌晨场") with tag="极氪签到·凌晨场", timeout=60
-cron "10 0 * * *" then script("https://raw.githubusercontent.com/m20104600/zeekr-checkin/main/dist/zeekr.js", "MODE=claim&TAG=凌晨场·补领") with tag="极氪签到·凌晨补领", timeout=60
-cron "10 8 * * *" then script("https://raw.githubusercontent.com/m20104600/zeekr-checkin/main/dist/zeekr.js", "MODE=all&STEPS=off&TAG=早间场") with tag="极氪签到·早间场", timeout=60
-cron "20 8 * * *" then script("https://raw.githubusercontent.com/m20104600/zeekr-checkin/main/dist/zeekr.js", "MODE=claim&TAG=早间场·补领") with tag="极氪签到·早间补领", timeout=60
-cron "30 21 * * *" then script("https://raw.githubusercontent.com/m20104600/zeekr-checkin/main/dist/zeekr.js", "MODE=all&STEPS=off&TAG=晚间场") with tag="极氪签到·晚间场", timeout=60
-cron "40 21 * * *" then script("https://raw.githubusercontent.com/m20104600/zeekr-checkin/main/dist/zeekr.js", "MODE=claim&TAG=晚间场·补领") with tag="极氪签到·晚间补领", timeout=60
+cron "1 0 * * *" then script("https://raw.githubusercontent.com/okmaid11/loon-plugins/main/zeekr.js", "MODE=all&STEPS=off&TAG=凌晨场") with tag="极氪签到·凌晨场", timeout=60
+cron "10 0 * * *" then script("https://raw.githubusercontent.com/okmaid11/loon-plugins/main/zeekr.js", "MODE=claim&TAG=凌晨场·补领") with tag="极氪签到·凌晨补领", timeout=60
+cron "10 8 * * *" then script("https://raw.githubusercontent.com/okmaid11/loon-plugins/main/zeekr.js", "MODE=all&STEPS=off&TAG=早间场") with tag="极氪签到·早间场", timeout=60
+cron "20 8 * * *" then script("https://raw.githubusercontent.com/okmaid11/loon-plugins/main/zeekr.js", "MODE=claim&TAG=早间场·补领") with tag="极氪签到·早间补领", timeout=60
+cron "30 21 * * *" then script("https://raw.githubusercontent.com/okmaid11/loon-plugins/main/zeekr.js", "MODE=all&STEPS=off&TAG=晚间场") with tag="极氪签到·晚间场", timeout=60
+cron "40 21 * * *" then script("https://raw.githubusercontent.com/okmaid11/loon-plugins/main/zeekr.js", "MODE=claim&TAG=晚间场·补领") with tag="极氪签到·晚间补领", timeout=60
 
 # 手动自检：Loon → 脚本 → 选中「极氪Token自检」手动运行一次（只领取，不签到不上报步数）
-generic then script("https://raw.githubusercontent.com/m20104600/zeekr-checkin/main/dist/zeekr.js", "MODE=claim&TAG=自检") with tag="极氪Token自检", timeout=120
+generic then script("https://raw.githubusercontent.com/okmaid11/loon-plugins/main/zeekr.js", "MODE=claim&TAG=自检") with tag="极氪Token自检", timeout=120
 
 [Mitm]
 hostname = api-gw-toc.zeekrlife.com
